@@ -20,4 +20,15 @@ class BatasBentrokTest {
 
         assertThat(jadwal.bentrok(berikutnya)).isFalse();
     }
+
+    @Test
+    void asetDenganKodeSamaTetapBentrokWalauObjeknyaBerbeda() {
+        JadwalPeminjaman jadwal = new JadwalPeminjaman(1);
+        var peminjam = TestSupport.peminjam("P1");
+        jadwal.tambah(pinjam("1", peminjam, TestSupport.ruang("R-1"), 9, 11));
+        var tumpangTindih = pinjam("2", peminjam, TestSupport.ruang("R-1"), 10, 12);
+
+        assertThat(tumpangTindih.getAset()).isNotSameAs(jadwal.semuaUrutMulai().getFirst().getAset());
+        assertThat(jadwal.bentrok(tumpangTindih)).isTrue();
+    }
 }
