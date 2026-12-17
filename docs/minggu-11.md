@@ -1,4 +1,4 @@
-# Minggu 11: Persistensi Data: DAO dan JDBC
+# Catatan Minggu 11: Persistensi Data: DAO dan JDBC
 
 Bobot: Laporan 2%, Praktikum 3%.
 

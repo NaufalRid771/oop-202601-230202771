@@ -1,4 +1,4 @@
-# Minggu 3: Inheritance
+# Catatan Minggu 3: Inheritance
 
 Bobot: Quiz 2%, Praktikum 1%.
 

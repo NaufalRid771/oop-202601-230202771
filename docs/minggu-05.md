@@ -1,4 +1,4 @@
-# Minggu 5: Abstraction
+# Catatan Minggu 5: Abstraction
 
 Bobot: Quiz 2%, Praktikum 1%.
 
