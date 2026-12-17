@@ -12,6 +12,6 @@ Setiap jenis aset memiliki atribut khas berbeda sementara skema memakai satu tab
 ## Penggunaan AI
 - Alat yang dipakai: OpenAI Codex
 - Bagian yang dibantu AI: implementasi `JdbcAsetDAO`, `JdbcPeminjamanDAO`, dan penyusunan catatan minggu 11.
-- Prompt utama: “Coba ulangi kerjakan minggu 11.”
+- Prompt utama: “kerjakan minggu 11”
 - Yang saya ubah atau tolak dari saran AI, dan alasannya: Saya memastikan pemetaan kolom mengikuti `sql/schema.sql`; peminjaman dibaca dengan join peminjam dan aset dimuat melalui DAO aset agar tanggung jawab akses data tetap terpisah.
 - Satu hal yang saya pahami lebih baik sekarang: `PreparedStatement` memisahkan nilai masukan dari teks SQL, sementara DAO menjaga agar akses database terpisah dari model.

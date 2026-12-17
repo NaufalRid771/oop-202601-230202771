@@ -34,6 +34,13 @@ Salin setiap pertanyaan ambigu (nomor 1 sampai 7) ke sini dan jawab. Contoh:
 
 ## Asumsi lain
 
+## A-12: pemetaan hierarki aset ke tabel
+- Pertanyaan: Bagaimana atribut khas `Ruang`, `Laptop`, dan `AlatLab` disimpan dalam skema tabel `aset`?
+- Keputusan: Gunakan satu baris per aset di tabel yang sama. Isi kolom atribut sesuai jenis aset dan biarkan kolom milik jenis lain bernilai `NULL`.
+- Alasan: Skema yang disediakan sudah memiliki kolom untuk semua jenis, sehingga pemetaan ini tidak memerlukan perubahan skema atau join tambahan saat membaca aset.
+- Dampak ke kode: `JdbcAsetDAO.simpan()`, `perbarui()`, dan `buatAset()`.
+- Tes yang membuktikan: `Minggu11DaoTest.simpanLaluCariRuang()` dan `simpanLaluCariLaptop()`.
+
 ## A-08: rumus denda progresif
 - Pertanyaan: Bagaimana kenaikan denda progresif ditentukan?
 - Keputusan: Hari pertama sama dengan denda flat; setiap hari berikutnya menaikkan total denda sebesar 10% dari denda flat untuk jumlah hari tersebut. Rumusnya `flat × (100 + 10 × (hari - 1)) / 100`, dibulatkan ke bawah ke rupiah penuh.
