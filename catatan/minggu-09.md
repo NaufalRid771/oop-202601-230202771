@@ -12,6 +12,6 @@ Validasi kuota harus membatasi hitungan pada laptop aktif milik peminjam yang sa
 ## Penggunaan AI
 - Alat yang dipakai: OpenAI Codex
 - Bagian yang dibantu AI: implementasi `Peminjaman`, `JadwalPeminjaman`, exception domain, tes, dan dokumentasi keputusan.
-- Prompt utama: “refresh kerjakan minggu ke-09”
+- Prompt utama: “kerjakan minggu 9 jangan ada minggu aktif txt agar bisa push ke github”
 - Yang saya ubah atau tolak dari saran AI, dan alasannya: Saya mempertahankan keputusan aturan ambigu yang sudah tercatat di `docs/asumsi.md`, agar perilaku jadwal dan kuota konsisten dengan tes.
 - Satu hal yang saya pahami lebih baik sekarang: validasi sebelum mutasi mencegah status atau jadwal tertinggal dalam keadaan setengah berubah ketika operasi gagal.

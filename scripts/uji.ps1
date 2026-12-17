@@ -6,10 +6,14 @@ $ErrorActionPreference = "Stop"
 Set-Location (Join-Path $PSScriptRoot "..")
 
 if ($Minggu -lt 1) {
-    $Minggu = [int](Get-Content "minggu-aktif.txt" -Raw).Trim()
+    if (Test-Path "minggu-aktif.txt") {
+        $Minggu = [int](Get-Content "minggu-aktif.txt" -Raw).Trim()
+    } else {
+        $Minggu = 11
+    }
 }
 if ($Minggu -lt 1) {
-    Write-Error "minggu-aktif.txt harus berisi angka >= 1"
+    Write-Error "Minggu harus berisi angka >= 1"
     exit 2
 }
 

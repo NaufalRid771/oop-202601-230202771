@@ -1,4 +1,4 @@
-# Minggu 9: Exception Handling
+# Catatan Minggu 9: Exception Handling
 
 Bobot: Quiz 2%, Praktikum 3%.
 

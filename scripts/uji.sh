@@ -3,9 +3,15 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-MINGGU="${1:-$(tr -d '[:space:]' < minggu-aktif.txt)}"
+if [ -n "${1:-}" ]; then
+  MINGGU="$1"
+elif [ -f minggu-aktif.txt ]; then
+  MINGGU="$(tr -d '[:space:]' < minggu-aktif.txt)"
+else
+  MINGGU=11
+fi
 if ! [[ "$MINGGU" =~ ^[0-9]+$ ]] || [ "$MINGGU" -lt 1 ]; then
-  echo "minggu-aktif.txt harus berisi angka >= 1 (isi sekarang: '$MINGGU')" >&2
+  echo "Minggu harus berisi angka >= 1 (isi sekarang: '$MINGGU')" >&2
   exit 2
 fi
 
