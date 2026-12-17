@@ -1,4 +1,4 @@
-# Minggu 12: REST API Dasar dengan Spring Boot
+# Catatan Minggu 12: REST API Dasar dengan Spring Boot
 
 Bobot: Quiz 1%, Praktikum 3%, Observasi 1%.
 

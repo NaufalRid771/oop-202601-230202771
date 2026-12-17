@@ -1,6 +1,9 @@
 package id.ac.upb.asetpinjam.api.aset;
 
 import java.util.List;
+import id.ac.upb.asetpinjam.factory.AsetFactory;
+import id.ac.upb.asetpinjam.model.Aset;
+import id.ac.upb.asetpinjam.model.JenisAset;
 import org.springframework.stereotype.Service;
 
 /**
@@ -21,21 +24,34 @@ public class AsetService {
      * Minggu 13: kode yang sudah ada melempar AsetSudahAdaException.
      */
     public AsetResponse buat(AsetRequest permintaan) {
-        throw new UnsupportedOperationException("TODO minggu 12: AsetService.buat");
+        Aset aset = switch (permintaan.jenis()) {
+            case RUANG -> AsetFactory.buat(JenisAset.RUANG, permintaan.kode(), permintaan.nama(),
+                    String.valueOf(permintaan.kapasitas()));
+            case LAPTOP -> AsetFactory.buat(JenisAset.LAPTOP, permintaan.kode(), permintaan.nama(),
+                    permintaan.spesifikasi(), permintaan.nomorInventaris());
+            case ALAT_LAB -> AsetFactory.buat(JenisAset.ALAT_LAB, permintaan.kode(), permintaan.nama(),
+                    permintaan.laboratorium(), permintaan.tingkatRisiko());
+        };
+        repository.simpan(aset);
+        return AsetResponse.dari(aset);
     }
 
     /** TODO minggu 12: tidak ketemu melempar AsetTidakDitemukanException. */
     public AsetResponse cari(String kode) {
-        throw new UnsupportedOperationException("TODO minggu 12: AsetService.cari");
+        return repository.cariByKode(kode)
+                .map(AsetResponse::dari)
+                .orElseThrow(() -> new AsetTidakDitemukanException(kode));
     }
 
     /** TODO minggu 12. */
     public List<AsetResponse> semua() {
-        throw new UnsupportedOperationException("TODO minggu 12: AsetService.semua");
+        return repository.semua().stream().map(AsetResponse::dari).toList();
     }
 
     /** TODO minggu 12: tidak ketemu melempar AsetTidakDitemukanException. */
     public void hapus(String kode) {
-        throw new UnsupportedOperationException("TODO minggu 12: AsetService.hapus");
+        if (!repository.hapus(kode)) {
+            throw new AsetTidakDitemukanException(kode);
+        }
     }
 }
