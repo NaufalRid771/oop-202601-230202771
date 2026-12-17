@@ -1,17 +1,17 @@
 # Catatan Minggu 09: Exception Handling
 
 ## Yang saya kerjakan
-Saya menelaah aturan perpindahan status, validasi pengajuan, dan exception domain untuk minggu ke-09. Saya mencatat alur yang perlu diterapkan pada `Peminjaman.ubahStatus()` dan `JadwalPeminjaman.ajukan()`, termasuk menjaga jadwal dan status tetap konsisten ketika validasi gagal. Implementasi kode minggu ke-09 masih perlu diselesaikan.
+Saya menerapkan validasi transisi status pada `Peminjaman.ubahStatus()` dan validasi bentrok serta kuota laptop pada `JadwalPeminjaman.ajukan()`. Kegagalan validasi terjadi sebelum jadwal berubah. Saya juga mengganti pesan exception TODO dengan pesan yang menyebut status, aset, atau peminjam beserta kuotanya.
 
 ## Keputusan desain
-Perpindahan status mengikuti daftar pada `docs/aturan-bisnis.md`; status hanya berubah setelah transisi dinyatakan sah. Untuk aturan ambigu terkait jadwal dan kuota, saya memilih hanya peminjaman aktif yang berstatus DISETUJUI atau DIPINJAM yang menempati jadwal, sedangkan DIAJUKAN tidak dihitung dalam kuota laptop. Pengajuan yang ditolak atau dibatalkan tidak menahan jadwal. Keputusan ini perlu dicatat beserta tes mahasiswa sebelum perilakunya dianggap selesai.
+Perpindahan status mengikuti daftar pada `docs/aturan-bisnis.md`; status hanya berubah setelah transisi dinyatakan sah. DIAJUKAN menahan slot jadwal agar permintaan yang menunggu keputusan tidak saling bertabrakan. DITOLAK, DIBATALKAN, dan DIKEMBALIKAN tidak menahan jadwal. DIAJUKAN tidak dihitung dalam kuota laptop; kuota menghitung DISETUJUI dan DIPINJAM. Keputusan tersebut dicatat di `docs/asumsi.md` dan diuji pada `KeputusanMinggu09Test`.
 
 ## Kendala
-Validasi bentrok dan kuota harus gagal tanpa mengubah jadwal. Selain itu, pemeriksaan kuota perlu membatasi hitungan pada laptop, peminjam yang sama, dan status DISETUJUI atau DIPINJAM. Saat catatan ini dibuat, implementasi dan tes untuk memastikan aturan tersebut masih belum lengkap.
+Pemeriksaan kuota membatasi hitungan pada laptop milik peminjam yang sama dan pada status DISETUJUI atau DIPINJAM. Pemeriksaan bentrok dan kuota dilakukan sebelum peminjaman baru dimasukkan, sehingga kegagalan tidak meninggalkan jadwal yang berubah sebagian.
 
 ## Penggunaan AI
 - Alat yang dipakai: OpenAI Codex
-- Bagian yang dibantu AI: menelaah panduan, aturan bisnis, dan status implementasi untuk menyusun catatan minggu ke-09.
+- Bagian yang dibantu AI: implementasi dan tes `Peminjaman`, `JadwalPeminjaman`, exception domain, serta dokumentasi keputusan.
 - Prompt utama: “kerjakan catatan minggu ke-09”
-- Yang saya ubah atau tolak dari saran AI, dan alasannya: Catatan tidak menyatakan implementasi atau tes sudah selesai karena berkas kode minggu ke-09 masih berisi TODO.
+- Yang saya ubah atau tolak dari saran AI, dan alasannya: —
 - Satu hal yang saya pahami lebih baik sekarang: validasi perlu dilakukan sebelum mutasi agar kegagalan tidak meninggalkan status atau jadwal dalam keadaan setengah berubah.
